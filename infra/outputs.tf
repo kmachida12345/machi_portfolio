@@ -33,3 +33,15 @@ output "lambda_function_name" {
 output "route53_zone_name_servers" {
   value = aws_route53_zone.main.name_servers
 }
+
+output "cognito_user_pool_id" {
+  value = aws_cognito_user_pool.admin.id
+}
+
+output "cognito_admin_client_id" {
+  value = aws_cognito_user_pool_client.admin_android.id
+}
+
+output "cognito_domain" {
+  value = "https://${aws_cognito_user_pool_domain.admin.domain}.auth.ap-southeast-1.amazoncognito.com"
+}
